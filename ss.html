@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Duseat App</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .site {
+      background: black;
+    }
+
+    header {
+      padding: 30px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 40px;
+      object-fit: contain;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #ddd;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #27CFB8;
+    }
+
+    .cta-btn {
+      background: #27CFB8;
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .cta-btn:hover {
+      background: #20b5a0;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px 8% 80px;
+      gap: 40px;
+      margin-top: -30px;
+      animation: fadeUp 1.2s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-text {
+      flex: 1 1 450px;
+      max-width: 600px;
+      animation: fadeInLeft 1.4s ease forwards;
+    }
+
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .hero-text h1 {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: #ddd;
+    }
+
+    .hero-text h1 span {
+      color: #27CFB8;
+    }
+
+    .hero-text p {
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+      color: #ddd;
+    }
+
+    .store-buttons {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .store-buttons a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #27CFB8;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      text-decoration: none;
+      transition: transform 0.3s ease;
+    }
+
+    .store-buttons a:hover {
+      transform: scale(1.05);
+    }
+
+    .users {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .hero-image {
+      flex: 1 1 350px;
+      text-align: center;
+      position: relative;
+      animation: fadeInRight 1.6s ease forwards;
+    }
+
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 280px;
+      margin: auto;
+    }
+
+    @keyframes phoneFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+
+    .frame-img {
+      width: 100%;
+      display: block;
+    }
+
+    .inner-screen {
+      position: absolute;
+      top: 11.5%;
+      left: 10%;
+      width: 80%;
+      height: 77%;
+      border-radius: 30px;
+      overflow: hidden;
+    }
+.inner-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill; /* يمدد أو يضغط عشان يملأ المساحة بالكامل */
+}
+
+    @keyframes screenSlide {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+
+    .badge {
+      position: absolute;
+      background: #20b5a0;
+      border-radius: 20px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      font-weight: 600;
+      opacity: 1;
+      animation: bounceIn 1.5s ease forwards;
+    }
+
+    .badge i {
+      color: #fff;
+    }
+
+    .badge.hot-deals {
+      top: 20px;
+      right: 15%;
+      animation-delay: 1s;
+    }
+
+    .badge.featured {
+      bottom: 30px;
+      left: 18%;
+      animation-delay: 1.3s;
+    }
+
+    @keyframes bounceIn {
+      0% { opacity: 0; transform: scale(0.5); }
+      60% { opacity: 1; transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+  @media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start; /* يخلي النصوص للشمال */
+    text-align: left;
+    padding: 50px 5%;
+    margin-top: 0;
+    gap: 30px;
+  }
+
+  .hero-text {
+    max-width: 100%;
+  }
+
+  .hero-text h1 {
+    font-size: 28px;
+  }
+
+  .hero-text p {
+    font-size: 14px;
+  }
+
+  .store-buttons {
+    flex-direction: row; /* الأزرار جنب بعض */
+    gap: 15px;
+  }
+
+  .users {
+    justify-content: flex-start;
+  }
+
+  .hero-image {
+    width: 100%;
+    display: flex;
+    justify-content: center; /* الموبايل في النص */
+  }
+
+  .phone-frame {
+    width: 300px; /* تكبير الموبايل */
+  }
+
+  .badge {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .cta-btn {
+    font-size: 14px;
+    padding: 8px 20px;
+  }
+}
+  </style>
+</head>
+
+<body>
+<div class="site">
+  <header>
+    <div class="logo">
+      <h2> <span style="color: #20b5a0; font-size: larger;">D</span>uSeat</h2>
+    </div>
+    <nav>
+      <a href="#">Home</a>
+            <a href="#How">How it Works</a>
+      <a href="#Features">Features</a>
+      <a href="#About">About</a>
+      <a href="#Plans">Plans</a>
+      <a href="#Faq">Faq</a>
+    </nav>
+    <a href="#" class="cta-btn trigger-x9">Download App</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Smart Investment Opportunities in the UAE <span>Powered by Trusted Agents</span> </h1>
+      <p> Discover high-return real estate investments tailored to your goals. Zero search. Pure value</p>
+
+      <div class="store-buttons">
+        <a class="trigger-x9" href="#"><i class="fab fa-google-play"></i> Google Play</a>
+        <a class="trigger-x9" href="#"><i class="fab fa-apple"></i> App Store</a>
+      </div>
+
+      <div class="users">
+        <img src="https://randomuser.me/api/portraits/women/68.jpg" class="user-img" />
+        <img src="https://randomuser.me/api/portraits/men/45.jpg" class="user-img" />
+        <img src="https://randomuser.me/api/portraits/women/30.jpg" class="user-img" />
+        <span>10K+ Users</span>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <div class="phone-frame">
+        <img src="img/WhatsApp_Image_2025-08-08_at_5.40.33_PM-removebg-preview.png" alt="Phone Frame" class="frame-img" />
+        <div class="inner-screen">
+        </div>
+      </div>
+
+      <div class="badge hot-deals">
+        <i class="fas fa-fire"></i> Hot Deals
+      </div>
+      <div class="badge featured">
+        <i class="fas fa-star"></i> Featured Homes
+      </div>
+    </div>
+  </section>
+  <style>
+  :root{
+    --bg:#000;
+    --panel:#0f0f10;
+    --muted:#b5b5c0;
+    --accent:#27CFB8;
+    --glass: rgba(255,255,255,0.03);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:#fff;
+  }
+
+  /* سكشن التوسيط */
+  section.centered-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 26px;
+  }
+
+  .wrapX1{
+    width:1200px;
+    max-width:96%;
+    border-radius:18px;
+    padding:36px;
+    display:flex;
+    gap:28px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+    box-shadow:0 8px 40px rgba(0,0,0,0.6);
+    align-items:stretch;
+    flex-wrap:wrap;
+  }
+
+  /* LEFT */
+  .colLeftA{
+    flex:1.1;
+    min-width:260px;
+    order:1;
+  }
+  .txtSmallM{
+    color:var(--muted);
+    font-weight:600;
+    margin-bottom:8px;
+    letter-spacing:0.2px;
+  }
+  h1{
+    margin:0 0 10px 0;
+    font-size:30px;
+    line-height:1.02;
+  }
+  h1 .clrAcc{ color:var(--accent); font-weight:800; }
+  p.txtLeadK{
+    margin:0;
+    color:var(--muted);
+    max-width:520px;
+    font-size:14px;
+    margin-bottom:18px;
+  }
+
+  .statsB2{
+    display:flex;
+    gap:26px;
+    margin-top:16px;
+    flex-wrap:wrap;
+  }
+  .statBoxY{ display:flex; flex-direction:column; gap:6px; }
+  .statBoxY .numV{ font-weight:800; color:var(--accent); font-size:18px; }
+  .statBoxY .lblZ{ font-size:12px; color:var(--muted); }
+
+  /* RIGHT */
+  .rightC3{
+    flex:1.2;
+    display:flex;
+    gap:18px;
+    align-items:stretch;
+    justify-content:center;
+    flex-wrap:wrap;
+    order:2;
+  }
+
+  .cardStoreV{
+    flex:1;
+    flex-basis: 48%;
+    border-radius:14px;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    background: linear-gradient(180deg, rgba(255,255,255,0.014), rgba(255,255,255,0.00));
+    border:1px solid rgba(255,255,255,0.02);
+    box-shadow:0 8px 26px rgba(0,0,0,0.55);
+    min-width:200px;
+  }
+
+  .cardStoreV .ttlS{ font-size:13px; font-weight:700; color:#e9e9ef; text-align:center; }
+  .cardStoreV .subT{ font-size:11px; color:var(--muted); margin-top:2px; text-align:center; }
+
+  .btnDwnP{
+    background:linear-gradient(90deg,var(--accent), #1ea293 90%);
+    border:none;
+    padding:8px 14px;
+    border-radius:999px;
+    font-weight:700;
+    color:#fff;
+    cursor:pointer;
+    font-size:13px;
+    box-shadow:0 8px 20px rgba(39,207,184,0.16);
+    margin:10px auto 0;
+  }
+
+  .bottomRowQ{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:10px;
+    gap:8px;
+  }
+
+  .qrImgF{
+    width:60px;
+    height:60px;
+    background:#fff;
+    border-radius:8px;
+    object-fit:cover;
+  }
+
+  .devIconH{
+    width:34px;
+    height:34px;
+    margin-top: 27px;
+    border-radius:8px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+
+  .devIconH img{
+    width:20px;
+    height:20px;
+    object-fit:contain;
+  }
+
+@media (max-width: 768px) {
+  .wrapX1 {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    padding-left: 20px; /* خلي فيه مسافة من الشمال */
+    padding-right: 10px; /* خليك متوازن */
+  }
+
+  .colLeftA, .rightC3 {
+    width: 90%;
+    flex-basis: auto;
+    order: unset;
+        padding-left: 20px; /* خلي فيه مسافة من الشمال */
+    text-align: left;
+  }
+
+  .rightC3 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .cardStoreV {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+</style>
+
+<section class="centered-section">
+  <div class="wrapX1" role="region" aria-label="App download promo">
+    <div class="colLeftA">
+      <div class="txtSmallM">Download Our</div>
+      <h1><span class="clrAcc"><span style="color: #27CFB8;">D</span>uSeat App</span> Today!</h1>
+      <p class="txtLeadK">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+
+      <div class="statsB2" aria-hidden="false">
+        <div class="statBoxY">
+          <div class="numV">5 Million+</div>
+          <div class="lblZ">Worldwide Active Users</div>
+        </div>
+        <div class="statBoxY">
+          <div class="numV">1250+</div>
+          <div class="lblZ">Trainer</div>
+        </div>
+        <div class="statBoxY">
+          <div class="numV">750+</div>
+          <div class="lblZ">Workout</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rightC3" aria-hidden="false">
+      <!-- IOS card -->
+      <div class="cardStoreV" aria-label="For iOS">
+        <div>
+          <div class="ttlS">For iOS</div>
+          <div class="subT">iOS 15.4+</div>
+        </div>
+        <button class="btnDwnP trigger-x9" aria-label="Download for iOS">Download App</button>
+        <div class="bottomRowQ">
+          <img class="qrImgF" src="img/QR_code_for_mobile_English_Wikipedia.svg.png" alt="QR Code">
+          <div class="devIconH">
+            <img src="img/OIP.jpeg" alt="iPhone icon">
+          </div>
+        </div>
+      </div>
+
+      <!-- Android card -->
+      <div class="cardStoreV" aria-label="For Android">
+        <div>
+          <div class="ttlS">For Android</div>
+          <div class="subT">Android 8.0+</div>
+        </div>
+        <button class="btnDwnP trigger-x9" aria-label="Download for Android">Download App</button>
+        <div class="bottomRowQ">
+          <img class="qrImgF" src="img/QR_code_for_mobile_English_Wikipedia.svg.png" alt="QR Code">
+          <div class="devIconH">
+            <img src="img/OIP (1).jpeg" alt="Android icon">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+  
+</div>
+
+<style>
+
+
+    .how-it-works {
+        text-align: center;
+        padding: 60px 50px; /* أوسع من قبل */
+        max-width: 1400px; /* زيادة عرض السكشن */
+        margin: auto;
+    }
+
+    .how-it-works h2 {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .how-it-works .subtitle {
+        color: #777;
+        font-size: 16px;
+        max-width: 800px;
+        margin: 0 auto 50px;
+    }
+
+    .steps {
+        display: flex;
+        justify-content: center;
+        gap: 80px; /* مسافة أكبر بين العناصر */
+        flex-wrap: wrap;
+    }
+
+    .step {
+        max-width: 300px; /* أوسع من قبل */
+        text-align: center;
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.6s ease;
+    }
+
+    .step.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .icon {
+        width: 70px;
+        height: 70px;
+        background: #f4f0ff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 14px;
+        margin: 0 auto 15px;
+        color: #27CFB8;
+        font-size: 28px;
+        box-shadow: 0 4px 15px rgba(39, 207, 184, 0.3);
+        transition: transform 0.3s ease;
+    }
+
+    .icon:hover {
+        transform: scale(1.1);
+    }
+
+    .step h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: #27CFB8;
+    }
+
+    .step p {
+        font-size: 15px;
+        color: #ddd;
+        line-height: 1.5;
+    }
+</style>
+
+
+<section class="how-it-works"  id="How">
+    <h2 style="color:#fff;">How it Works?</h2>
+    <p class="subtitle">There are many variations of passages of Lorem Ipsum available but the majority have suffered alteration in some form.</p>
+    
+    <div class="steps">
+        <div class="step">
+            <div class="icon"><i class="fa-solid fa-download"></i></div>
+            <h3>Download for Free</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lectus non ipsum.</p>
+        </div>
+        <div class="step">
+            <div class="icon"><i class="fa-solid fa-user"></i></div>
+            <h3>Open an Account</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lectus non ipsum.</p>
+        </div>
+        <div class="step">
+            <div class="icon"><i class="fa-solid fa-hand"></i></div>
+            <h3>Enjoy our App</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lectus non ipsum.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Animation on scroll
+    const steps = document.querySelectorAll('.step');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.2 });
+
+    steps.forEach(step => {
+        observer.observe(step);
+    });
+</script>
+
+<style>
+
+    .xwrap-z1 {
+        text-align: center;
+        padding: 20px;
+        max-width: 800px;
+        margin: auto;
+    }
+    .xwrap-z1 h1 {
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    .xwrap-z1 p {
+        font-size: 16px;
+        color: #ddd;
+    }
+
+    .yflex-w9 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 0;
+        flex-wrap: wrap;
+    }
+
+    .ycol-a3 {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+    }
+
+    .ybox-t7 {
+        max-width: 200px;
+        margin-bottom: 40px;
+        flex: 1;
+    }
+
+    /* أيقونات */
+    .yicon-m5 {
+        width: 64px;
+        height: 64px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 12px;
+        color: white;
+        font-size: 28px;
+        margin-bottom: 12px;
+    }
+    .c-red { background: #ff4d4d; }
+    .c-green { background: #22c55e; }
+    .c-blue { background: #3b82f6; }
+    .c-gold { background: #f59e0b; }
+
+    .left-gap-s2 { margin-right: -10px; }
+    .right-gap-s2 { margin-left: -10px; }
+
+    .left-gap-s2 .yicon-m5 { margin-left: auto; }
+    .right-gap-s2 .yicon-m5 { margin-right: auto; }
+
+    /* محاذاة النص لليسار أو اليمين */
+    .text-right-align h3,
+    .text-right-align p {
+        text-align: right;
+    }
+
+    /* العناوين */
+    .ybox-t7 h3 {
+        font-size: 20px;
+        font-weight: bold;
+        margin: 0 0 8px;
+    }
+
+    /* التفاصيل */
+    .ybox-t7 p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #ddd;
+        margin: 0;
+    }
+
+    /* صورة الموبايل */
+    .ymobile-p8 {
+        max-width: 350px;
+        height: auto;
+        margin: 0 20px;
+    }
+    .ymobile-p8 img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* موبايل */
+/* أسلوب عام */
+* {
+    box-sizing: border-box;
+}
+
+/* تحسين التجاوب */
+@media (max-width: 900px) {
+    .yflex-w9 {
+        flex-direction: column;
+        align-items: center;
+    }
+    .ycol-a3 {
+        flex-direction: column;
+        align-items: flex-start; /* يحافظ على المحاذاة */
+        width: 100%;
+        padding: 0 15px;
+        gap: 20px;
+    }
+    .left-gap-s2,
+    .right-gap-s2 {
+        margin: 0;
+    }
+    .ybox-t7 {
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 20px;
+    }
+    .ymobile-p8 {
+        margin: 20px auto;
+        max-width: 280px;
+    }
+}
+
+/* للشاشات الصغيرة جدًا */
+@media (max-width: 480px) {
+    .xwrap-z1 h1 {
+        font-size: 20px;
+        line-height: 1.3;
+    }
+    .xwrap-z1 p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .yicon-m5 {
+        width: 48px;
+        height: 48px;
+        font-size: 22px;
+    }
+    .ybox-t7 h3 {
+        font-size: 16px;
+    }
+    .ybox-t7 p {
+        font-size: 13px;
+    }
+    .ymobile-p8 {
+        max-width: 200px;
+    }
+}
+</style>
+
+<div class="xwrap-z1 animate-up" id="Features">
+    <h1>Discover the Power of Our Real Estate App</h1>
+    <p>Find your dream home or investment opportunity in the UAE. Our real estate app makes property search, buying, selling, and renting simple and efficient.</p>
+</div>
+
+<div class="yflex-w9">
+
+    <!-- العمود الأيسر -->
+    <div class="ycol-a3 left-gap-s2 fade-left">
+        <div class="ybox-t7 text-right-align animate-up">
+            <div class="yicon-m5 c-red icon-bounce"><i class="fa-solid fa-house"></i></div>
+            <h3 style="color: #27CFB8;">Property Listings</h3>
+            <p>Browse a wide selection of apartments, villas, and commercial spaces across the UAE.</p>
+        </div>
+        <div class="ybox-t7 text-right-align animate-up">
+            <div class="yicon-m5 c-green icon-bounce"><i class="fa-solid fa-map-location-dot"></i></div>
+            <h3 style="color: #27CFB8;">Interactive Map</h3>
+            <p>Search properties by location and explore nearby facilities and amenities with ease.</p>
+        </div>
+    </div>
+
+    <!-- الموبايل في النص -->
+    <div class="ymobile-p8 animate-up">
+        <img src="img/WhatsApp_Image_2025-08-08_at_5.40.33_PM-removebg-preview.png" alt="UAE Real Estate Mobile App">
+    </div>
+
+    <!-- العمود الأيمن -->
+    <div class="ycol-a3 right-gap-s2 fade-right">
+        <div class="ybox-t7 animate-up">
+            <div class="yicon-m5 c-blue icon-bounce"><i class="fa-solid fa-handshake"></i></div>
+            <h3 style="color: #27CFB8;">Agent Support</h3>
+            <p>Connect instantly with professional agents to get the best deals and property advice.</p>
+        </div>
+        <div class="ybox-t7 animate-up">
+            <div class="yicon-m5 c-gold icon-bounce"><i class="fa-solid fa-chart-line"></i></div>
+            <h3 style="color: #27CFB8;">Market Insights</h3>
+            <p>Stay updated with the latest property trends, prices, and investment opportunities.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const animatedItems = document.querySelectorAll(".animate-up, .icon-bounce, .fade-left, .fade-right");
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2 });
+
+    animatedItems.forEach(item => observer.observe(item));
+});
+</script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: black;
+          overflow-x: hidden;
+
+    }
+
+html {
+    scroll-behavior: smooth;
+    font-size: 100%;
+    overflow-x: hidden;
+
+}
+
+
+
+    .section {
+      background: black;
+      padding: 80px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .text-box {
+      flex: 1 1 480px;
+    }
+
+    .text-box h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ddd;
+      margin-bottom: 30px;
+      line-height: 1.4;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .icon-box {
+      min-width: 42px;
+      height: 42px;
+      background-color: #fff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #02C7CB;
+    }
+
+    .feature p {
+      font-size: 15px;
+      color: #ddd;
+      line-height: 1.6;
+      max-width: 450px;
+    }
+
+    .image-box {
+      flex: 1 1 420px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      position: relative;
+    }
+
+    .image-box img {
+      width: 450px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+
+    .image-box img:first-child {
+      z-index: 2;
+      transform: scale(1.05);
+      margin-right: -50px; /* يضع الكبيرة يمين وتغطي جزء من الصغيرة */
+    }
+
+    .image-box img:last-child {
+      z-index: 1;
+      top: 10px; /* تجعل الصغيرة أخفض قليلا */
+    }
+
+@media (max-width: 992px) {
+  .container {
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .text-box {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .text-box h2 {
+    font-size: 24px;
+    line-height: 1.4;
+  }
+
+  .features {
+    align-items: center;
+  }
+
+  .feature {
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .feature p {
+    max-width: 90%;
+    text-align: center;
+  }
+
+  .image-box {
+    flex: 1 1 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .image-box img {
+    width: 100%;
+    max-width: 300px; /* حجم مناسب للموبايل */
+    height: auto;
+    margin: 0 auto;
+    transform: none !important;
+    position: relative;
+    top: 0;
+  }
+}
+
+/* للشاشات الصغيرة جدًا */
+@media (max-width: 480px) {
+  .text-box h2 {
+    font-size: 20px;
+  }
+  .feature p {
+    font-size: 14px;
+  }
+  .image-box img {
+    max-width: 220px;
+  }
+}
+  </style>
+      <section class="section">
+  <div class="container" id="About">
+    <div class="text-box">
+      <h2>Use Your Android or iOS Device<br><span style="color: #02C7CB;">to Manage Everything</span></h2>
+      <div class="features">
+        <div class="feature">
+          <div class="icon-box"><i style="color: #02C7CB;" class="fas fa-bullseye"></i></div>
+          <p>Proudly syndicate open-source e-markets after low-risk high-yield synergy. Professionally simplify strategy via technology.</p>
+        </div>
+        <div class="feature">
+          <div class="icon-box"><i style="color: #02C7CB;" class="fas fa-globe"></i></div>
+          <p>Intrinsically aggregate cutting-edge internal “organic” sources through dynamic manufactured products.</p>
+        </div>
+        <div class="feature">
+          <div class="icon-box"><i style="color: #02C7CB;" class="fas fa-box"></i></div>
+          <p>Completely enhance empowered e-tailers after extensive experience. Holistically leverage existing quality networks.</p>
+        </div>
+        <div class="feature">
+          <div class="icon-box"><i style="color: #02C7CB;" class="fas fa-chart-line"></i></div>
+          <p>Incentivize functionalized metrics while driving forward networks. Collaboratively build engagement and ensure results.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="image-box">
+      <img src="img/business-img.png" alt="Phone 1" />
+    </div>
+  </div>
+</section>
+
+
+<style>
+    * {margin:0;padding:0;box-sizing:border-box;}
+    body {
+      background-color: black;
+      color: #fff;
+    }
+    .box-lumo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 20px;
+      min-height: 100vh;
+    }
+
+    /* العنوان */
+    .txt-astro {
+      font-size: 38px;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 50px;
+      background-color: #02C7CB;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: all 0.6s ease;
+      position: relative;
+    }
+    .txt-astro.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .txt-astro::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background-color: #02C7CB;
+      border-radius: 2px;
+    }
+
+    .grp-novix {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .card-zeon {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 25px;
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      transform: translateY(40px);
+      opacity: 0;
+      transition: transform 0.6s ease, opacity 0.6s ease, box-shadow 0.3s ease;
+    }
+    .card-zeon.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .card-zeon:hover {
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      transform: scale(1.05);
+    }
+    .img-nexus {
+      width: 100px;
+      height: 100px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    .img-nexus img {width:100%;height:100%;object-fit:cover;}
+    .ttl-omix {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .prc-lyra {
+      font-size: 34px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #00f2fe, #4facfe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .dsc-vortex {
+      font-size: 15px;
+      color: #ccc;
+      text-align: center;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .lst-orion {
+      width: 100%;
+      list-style: none;
+      margin-bottom: 25px;
+    }
+    .lst-orion li {
+      font-size: 14px;
+      color: #eee;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.4s ease;
+    }
+    .card-zeon.show .lst-orion li {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .lst-orion li:nth-child(1){transition-delay:0.1s;}
+    .lst-orion li:nth-child(2){transition-delay:0.2s;}
+    .lst-orion li:nth-child(3){transition-delay:0.3s;}
+    .lst-orion li:nth-child(4){transition-delay:0.4s;}
+    .lst-orion li i {
+      color: #02C7CB;
+      margin-right: 10px;
+      font-size: 16px;
+    }
+    .btn-celest {
+      padding: 12px 32px;
+      border-radius: 30px;
+      background: #02C7CB;
+      color: white;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(79,172,254,0.4);
+      transition: all 0.3s ease;
+    }
+    .btn-celest:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(79,172,254,0.6);
+    }
+    @media (max-width: 860px) {
+      .grp-novix {flex-direction: column;align-items: center;}
+      .card-zeon {width: 100%;max-width: 350px;}
+    }
+</style>
+
+<div class="box-lumo" id="Plans">
+  <h2 class="txt-astro">Our Awesome Pricing Plans</h2>
+  <div class="grp-novix">
+    <div class="card-zeon">
+      <div class="img-nexus">
+        <img src="assets/People talking-pana.png" alt="Plan Icon">
+      </div>
+      <div class="ttl-omix">Premium Plan</div>
+      <div class="prc-lyra">$49/mo</div>
+      <div class="dsc-vortex">Full access to everything we offer with top priority support.</div>
+      <ul class="lst-orion">
+        <li><i class="fas fa-check-circle"></i> Unlimited projects</li>
+        <li><i class="fas fa-check-circle"></i> Priority 24/7 support</li>
+        <li><i class="fas fa-check-circle"></i> Advanced analytics</li>
+        <li><i class="fas fa-check-circle"></i> Custom branding</li>
+      </ul>
+      <button class="btn-celest">Subscribe</button>
+    </div>
+    <div class="card-zeon">
+      <div class="img-nexus">
+        <img src="assets/Men talking-pana.png" alt="Plan Icon">
+      </div>
+      <div class="ttl-omix">Standard Plan</div>
+      <div class="prc-lyra">$29/mo</div>
+      <div class="dsc-vortex">Perfect for small businesses looking to grow.</div>
+      <ul class="lst-orion">
+        <li><i class="fas fa-check-circle"></i> Up to 20 projects</li>
+        <li><i class="fas fa-check-circle"></i> Email & chat support</li>
+        <li><i class="fas fa-check-circle"></i> Basic analytics</li>
+        <li><i class="fas fa-check-circle"></i> Team collaboration</li>
+      </ul>
+      <button class="btn-celest">Subscribe</button>
+    </div>
+    <div class="card-zeon">
+      <div class="img-nexus">
+        <img src="assets/Adult talking cell phone-pana.png" alt="Plan Icon">
+      </div>
+      <div class="ttl-omix">Basic Plan</div>
+      <div class="prc-lyra">$9/mo</div>
+      <div class="dsc-vortex">Great starting point for individuals and freelancers.</div>
+      <ul class="lst-orion">
+        <li><i class="fas fa-check-circle"></i> 5 projects limit</li>
+        <li><i class="fas fa-check-circle"></i> Email support</li>
+        <li><i class="fas fa-check-circle"></i> Basic integrations</li>
+        <li><i class="fas fa-check-circle"></i> Access to updates</li>
+      </ul>
+      <button class="btn-celest">Subscribe</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const astroCards = document.querySelectorAll('.card-zeon');
+  const astroHeading = document.querySelector('.txt-astro');
+
+  const novaWatcher = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  novaWatcher.observe(astroHeading);
+  astroCards.forEach(singleCard => novaWatcher.observe(singleCard));
+</script>
+
+<style>
+  
+
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .faq-section-wrapper {
+        max-width: 1200px;
+        margin: 80px auto;
+        display: flex;
+        gap: 50px;
+        align-items: stretch; /* هنا المهم */
+        padding: 0 20px;
+    }
+
+    /* Left: FAQ */
+    .faq-left {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .faq-heading {
+        font-size: 2.8rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+        background:#00e6d1;
+        background-size: 300%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: gradientMove 6s infinite linear;
+    }
+
+    .faq-subtitle {
+        font-size: 1.1rem;
+        color: #ddd;
+        margin-bottom: 30px;
+    }
+
+    .faq-item {
+        margin-bottom: 15px;
+        border-radius: 15px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        transition: transform 0.3s ease;
+    }
+
+    .faq-item:hover {
+        transform: translateY(-3px);
+    }
+
+    .faq-question {
+        padding: 20px 24px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .faq-question-text {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .faq-number {
+        background: #00e6d1;
+        color: #fff;
+        font-size: 1.1rem;
+        font-weight: bold;
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        box-shadow: inset 0 2px 5px rgba(255,255,255,0.4),
+                    0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 24px;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.5s ease;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .faq-item.active .faq-answer {
+        max-height: 300px;
+        padding: 15px 24px;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .faq-question i {
+        transition: transform 0.3s ease, color 0.3s ease;
+        color: #00e6d1;
+        font-size: 1rem;
+    }
+
+    .faq-item.active .faq-question i {
+        transform: rotate(45deg);
+        color: #fff;
+    }
+
+    /* Right: Image */
+    .faq-right {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .faq-right img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 20px;
+    }
+
+    @media (max-width: 900px) {
+        .faq-section-wrapper {
+            flex-direction: column;
+        }
+        .faq-right img {
+            height: auto;
+        }
+    }
+</style>
+
+
+<div class="faq-section-wrapper" id="Faq">
+    <div class="faq-right">
+        <img src="img/Duseat-4-removebg-preview.png" alt="FAQ Illustration">
+    </div>
+
+    <div class="faq-left">
+        <div class="faq-heading">Frequently Asked Questions</div>
+        <div class="faq-subtitle">Find answers to the most common questions with a premium, modern design.</div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <div class="faq-question-text">
+                    <div class="faq-number">1</div>
+                    Can I make an online appointment?
+                </div>
+                <i class="fas fa-plus"></i>
+            </div>
+            <div class="faq-answer">
+                Yes, you can book an online appointment by following these steps on our website or app.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <div class="faq-question-text">
+                    <div class="faq-number">2</div>
+                    How can I select the best doctor?
+                </div>
+                <i class="fas fa-plus"></i>
+            </div>
+            <div class="faq-answer">
+                You can select the best doctor based on ratings, reviews, and specialties listed in their profile.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <div class="faq-question-text">
+                    <div class="faq-number">3</div>
+                    How can I edit my personal information?
+                </div>
+                <i class="fas fa-plus"></i>
+            </div>
+            <div class="faq-answer">
+                You can edit your personal information anytime from the account settings page.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const items = document.querySelectorAll('.faq-item');
+
+    items.forEach(item => {
+        item.querySelector('.faq-question').addEventListener('click', () => {
+            items.forEach(i => {
+                if (i !== item) i.classList.remove('active');
+            });
+            item.classList.toggle('active');
+        });
+    });
+});
+</script>
+
+<style>
+  footer {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    padding: 0;
+    margin: 0;
+    background: url('assets/Figma Cover.png') no-repeat center/cover;
+  }
+
+  /* Overlay for dark transparency */
+  footer::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+  }
+
+  .social-icons {
+    position: absolute;
+    bottom: 20px;
+    left: 90px;
+    display: flex;
+    gap: 20px;
+    z-index: 2;
+  }
+
+  .social-icons a {
+    color: white;
+    font-size: 32px;
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+
+  .social-icons a:hover {
+    transform: scale(1.2);
+    color: #ffd700;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    footer {
+      height: 250px;
+    }
+    .social-icons {
+      left: 50px;
+      gap: 15px;
+    }
+    .social-icons a {
+      font-size: 26px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    footer {
+      height: 200px;
+    }
+    .social-icons {
+      left: 20px;
+      gap: 10px;
+      bottom: 15px;
+    }
+    .social-icons a {
+      font-size: 22px;
+    }
+  }
+</style>
+
+
+<!-- Page content -->
+
+<footer>
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+  </div>
+</footer>
+
+<style>
+  .scroll-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: linear-gradient(135deg, #27CFB8, #1da897);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    font-size: 24px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    z-index: 1000;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .scroll-top:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+  }
+
+  /* حركة السهم */
+  .scroll-top i {
+    animation: bounce 1.2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+</style>
+
+
+
+<!-- زر الصعود -->
+<button class="scroll-top" id="scrollTopBtn">
+  <i class="fas fa-angle-up"></i>
+</button>
+
+<script>
+  const scrollBtn = document.getElementById("scrollTopBtn");
+
+  window.addEventListener("scroll", () => {
+    scrollBtn.style.display = (window.scrollY > 300) ? "flex" : "none";
+  });
+
+  scrollBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+
+<!-- المودال -->
+<div class="popup-box" aria-hidden="true">
+  <div class="popup-overlay"></div>
+  <div class="popup-panel animate-fly">
+    
+    <!-- الصورة -->
+    <div class="popup-left">
+      <img src="assets/Figma Cover.png" alt="Preview">
+    </div>
+
+    <!-- المحتوى -->
+    <div class="popup-body">
+      <div class="loading-ring"></div>
+      <h2>Our App is Launching Soon</h2>
+      <p>We're putting the final touches on something awesome — stay tuned!</p>
+    </div>
+  </div>
+</div>
+<style>
+ 
+
+  .popup-box {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+  }
+  .popup-box[aria-hidden="false"] { display: flex; }
+  .popup-overlay {
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.85);
+  }
+
+  .animate-fly {
+    opacity: 0;
+    transform: translateY(-30px);
+    transition: all 0.5s ease;
+  }
+  .popup-box[aria-hidden="false"] .animate-fly {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .popup-panel {
+    position: relative;
+    display: flex;
+    max-width: 900px;
+    width: 90%;
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 1;
+    background: #000;
+    color: #fff;
+    flex-wrap: wrap;
+  }
+
+  .popup-left {
+    flex: 1;
+    min-width: 250px;
+    max-height: 100%;
+  }
+  .popup-left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .popup-body {
+    flex: 1;
+    padding: 30px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #000;
+    min-width: 250px;
+  }
+
+  .loading-ring {
+    margin: 0 auto 20px;
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255,255,255,0.2);
+    border-top: 4px solid #ffc107;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+  p {
+    font-size: 16px;
+    color: #ccc;
+  }
+
+  @media(max-width: 768px) {
+    .popup-panel {
+      flex-direction: column;
+    }
+    .popup-left {
+      width: 100%;
+      height: 200px;
+    }
+    .popup-left img {
+      height: 100%;
+    }
+  }
+</style>
+
+<script>
+  const openButtons = document.querySelectorAll('.trigger-x9');
+  const modal = document.querySelector('.popup-box');
+
+  openButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      modal.setAttribute('aria-hidden', 'false');
+      setTimeout(() => {
+        modal.setAttribute('aria-hidden', 'true');
+      }, 3000);
+    });
+  });
+</script>
+</body>
+</html>
